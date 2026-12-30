@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+
+# Local databases & OS artifacts
+*.db
+*.sqlite
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
