@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "🔍 [pre-commit] 執行 interactive-website 紅線、型別、ESLint 與單元測試檢查..."
+npm run verify:guardrails && npm run typecheck && npm run lint && npm run test
