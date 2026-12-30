@@ -1,0 +1,424 @@
+@import './catAnimations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f4efe2;
+    color: #1e1c1a;
+    font-family: 'LXGW WenKai TC', 'DM Sans', 'PingFang TC', serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f4efe2;
+  }
+}
+
+/* 大稻埕老屋洗石子暖灰白灰泥底色（取代原臥室直條紋壁紙，與長卷紅磚洗石子立面一致） */
+.dadaocheng-wall-bg {
+  background-color: #f2ebdc;
+  background-image:
+    radial-gradient(rgba(116, 94, 68, 0.06) 0.85px, transparent 0.85px),
+    linear-gradient(180deg, #f4eee0 0%, #ede4d2 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* 浮雕牛皮紙質地（直接取樣自核准首屏視覺） */
+.kraft-surface {
+  background-color: #ba9662;
+  background-image:
+    radial-gradient(rgba(82, 54, 24, 0.08) 1px, transparent 0),
+    url('/art/kraft-texture.webp');
+  background-size: 18px 18px, 240px auto;
+  background-repeat: repeat;
+}
+
+/* 進場預載棉紙暖米底色（與大稻埕紅磚、墨褐、宣紙名牌色系完全統一） */
+.preloader-parchment-surface {
+  background-color: #f4efe2;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(255, 252, 245, 0.72) 0%, rgba(244, 239, 226, 0.25) 48%, rgba(220, 206, 180, 0.55) 100%),
+    linear-gradient(180deg, #f7f2e6 0%, #ede3cf 100%);
+}
+
+@keyframes preloaderTeapotBreathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.preloader-teapot-breathe {
+  animation: preloaderTeapotBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes preloaderGlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.preloader-glide-bar {
+  animation: preloaderGlide 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-teapot-breathe,
+  .preloader-glide-bar,
+  .steam-wisp {
+    animation: none;
+  }
+}
+
+/* 淡水河青藍紙紋底色（用於滿版懸掛吊牌目錄） */
+.river-paper-surface {
+  background-color: #5a94be;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(30, 58, 86, 0.14), transparent 50%);
+}
+
+/* 全站細微紙紋疊層，不阻擋點擊 */
+.paper-grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(30, 28, 26, 0.045) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+}
+
+/* 大稻埕宣紙雙框書籤按鈕（取代粗黑框米黃方塊，統一全站文青畫冊與商號名牌質感） */
+.paper-tag-card {
+  background: linear-gradient(180deg, #fcf8ee 0%, #f3e9d4 100%);
+  border: 1.5px solid rgba(60, 45, 32, 0.8);
+  border-radius: 6px;
+  color: #2b1f16;
+  letter-spacing: 0.05em;
+  box-shadow: inset 0 0 0 3px rgba(252, 248, 238, 0.75),
+    inset 0 0 0 4px rgba(158, 123, 86, 0.32),
+    0 8px 18px -6px rgba(36, 24, 14, 0.28),
+    2px 3px 0 rgba(58, 43, 31, 0.15);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.paper-tag-card:hover {
+  background: linear-gradient(180deg, #fffdf7 0%, #f7efe0 100%);
+  border-color: rgba(169, 66, 46, 0.88);
+  color: #8f3524;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 3px rgba(255, 253, 247, 0.85),
+    inset 0 0 0 4px rgba(169, 66, 46, 0.28),
+    0 12px 22px -6px rgba(36, 24, 14, 0.34),
+    2px 4px 0 rgba(169, 66, 46, 0.18);
+}
+
+.paper-tag-card:active {
+  transform: translateY(0);
+}
+
+/* 折角手寫便條紙 */
+.dog-ear-sheet {
+  position: relative;
+  background-color: #fcfbf7;
+  border: 2.5px solid #1e1c1a;
+  box-shadow: 5px 6px 0px rgba(30, 28, 26, 0.2);
+}
+
+/* 半透明米色紙膠帶 */
+.masking-tape {
+  background-color: rgba(235, 220, 187, 0.8);
+  box-shadow: 0 1px 2px rgba(30, 28, 26, 0.08);
+  backdrop-filter: blur(0.5px);
+}
+
+/* 懸掛式吊牌物理擺盪動畫 */
+@keyframes pendulumSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.pendulum-tag {
+  transform-origin: top center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pendulum-tag:hover {
+  animation: pendulumSway 2.4s ease-in-out infinite;
+}
+
+/* 互動熱點微呼吸波紋 */
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+.hotspot-ring {
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+/* 茶壺熱氣緩緩上升 */
+@keyframes steamFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.08);
+  }
+}
+
+.steam-wisp {
+  animation: steamFloat 2.4s ease-in-out infinite;
+}
+
+/* 燈籠點亮後的暖光光暈 */
+@keyframes lanternBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.08);
+  }
+}
+
+.lantern-glow {
+  animation: lanternBreath 3.2s ease-in-out infinite;
+}
+
+/* 街景睡覺店貓阿橘的輕柔漂浮 Zzz */
+@keyframes catStreetZzz {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(0, 2px) scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(4px, -6px) scale(1.06);
+  }
+}
+
+.cat-street-zzz {
+  animation: catStreetZzz 2.8s ease-in-out infinite;
+}
+
+/* 街角可互動小物件：進場即帶溫潤暖金呼吸微光（一眼辨識可點擊，不干擾手繪質感） */
+@keyframes propAmbientGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(255, 246, 214, 0.85))
+      drop-shadow(0 0 11px rgba(232, 168, 72, 0.42))
+      drop-shadow(0 3px 5px rgba(34, 24, 16, 0.16));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(255, 250, 228, 1))
+      drop-shadow(0 0 18px rgba(242, 182, 82, 0.72))
+      drop-shadow(0 4px 6px rgba(34, 24, 16, 0.18));
+  }
+}
+
+/* 街角小物件滑鼠 Hover 活潑互動特效（盆栽微晃、花磚輕彈、奉茶掛軸搖擺、茶罐彈跳） */
+@keyframes propWiggle {
+  0%,
+  100% {
+    transform: translateY(-4px) scale(1.06) rotate(0deg);
+  }
+  28% {
+    transform: translateY(-6px) scale(1.07) rotate(-2.8deg);
+  }
+  72% {
+    transform: translateY(-5px) scale(1.07) rotate(2.6deg);
+  }
+}
+
+@keyframes propHop {
+  0%,
+  100% {
+    transform: translateY(-4px) scale(1.06);
+  }
+  45% {
+    transform: translateY(-9px) scale(1.08, 1.05);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.05, 1.07);
+  }
+}
+
+@keyframes propSway {
+  0%,
+  100% {
+    transform: scale(1.05) rotate(-2.2deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(2.2deg);
+  }
+}
+
+.street-prop-sprite {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.street-prop-glow {
+  animation: propAmbientGlow 3.2s ease-in-out infinite;
+}
+
+/* Hover 細緻薄白邊貼紙效果（僅 4 向 1px 精緻描邊，絕不層層疊成厚重白塊） */
+.group:hover .street-prop-sprite {
+  filter: drop-shadow(1px 0 0 #fcfbf7)
+    drop-shadow(-1px 0 0 #fcfbf7)
+    drop-shadow(0 1px 0 #fcfbf7)
+    drop-shadow(0 -1px 0 #fcfbf7)
+    drop-shadow(0 5px 9px rgba(34, 24, 16, 0.22));
+}
+
+/* 盆栽／植物專用：僅以柔和日光暖暈取代白邊貼紙，更自然融於街景 */
+.group:hover .street-prop-sprite.street-prop-halo {
+  filter: drop-shadow(0 0 8px rgba(255, 247, 214, 0.96))
+    drop-shadow(0 0 22px rgba(232, 188, 96, 0.72))
+    drop-shadow(0 6px 10px rgba(34, 24, 16, 0.2));
+}
+
+.group:hover .street-prop-wiggle {
+  animation: propWiggle 0.78s ease-in-out infinite;
+}
+
+.group:hover .street-prop-hop {
+  animation: propHop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.group:hover .street-prop-sway {
+  transform-origin: top center;
+  animation: propSway 1.3s ease-in-out infinite;
+}
+
+.group:hover .street-prop-bloom {
+  transform-origin: bottom center;
+  transform: scale(1.025);
+  animation: none;
+}
+
+@keyframes gajiAmbientGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(244, 186, 86, 0.3), inset 0 0 8px rgba(255, 248, 224, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(244, 186, 86, 0.58), inset 0 0 12px rgba(255, 248, 224, 0.42);
+  }
+}
+
+.gaji-ambient-glow {
+  animation: gajiAmbientGlow 3.2s ease-in-out infinite;
+}
+
+/* 淡入淡出轉場 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* woolab.art 風格《目錄》藍布幕下拉／上捲轉場 */
+.menu-curtain-enter-active {
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.menu-curtain-leave-active {
+  transition: transform 0.52s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.38s ease;
+}
+
+.menu-curtain-enter-from,
+.menu-curtain-leave-to {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0.85;
+}
+
+/* 懸掛吊牌進場錯落彈落 */
+@keyframes tagDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -110px, 0) rotate(-3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) rotate(1.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.tag-drop-enter {
+  animation: tagDropIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 全版紙藝子頁（地圖／圖鑑／明信片）滑順升起轉場 */
+.sheet-rise-enter-active {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.sheet-rise-leave-active {
+  transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.28s ease;
+}
+
+.sheet-rise-enter-from,
+.sheet-rise-leave-to {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.988);
+}
+
+/* 站點與彩蛋卡片彈出轉場 */
+.card-pop-enter-active,
+.card-pop-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.card-pop-enter-active > div,
+.card-pop-leave-active > div {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.card-pop-enter-from,
+.card-pop-leave-to {
+  opacity: 0;
+}
+
+.card-pop-enter-from > div,
+.card-pop-leave-to > div {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.96);
+}
